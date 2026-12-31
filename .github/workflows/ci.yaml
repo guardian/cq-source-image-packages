@@ -1,12 +1,10 @@
 name: CI
-
 on:
   push:
     branches:
       - main
   pull_request:
     branches: [main]
-
 jobs:
   CI:
     timeout-minutes: 30
@@ -33,7 +31,7 @@ jobs:
       - name: Setup Cloudquery CLI
         uses: cloudquery/setup-cloudquery@757b19eb8496cf9e89a78de54f2c677253f54f6b # v5.0.3
         with:
-          version: 'v6.20.5'
+          version: 'v6.52.2'
       - name: gen
         if: github.event_name == 'pull_request'
         run: make gen
